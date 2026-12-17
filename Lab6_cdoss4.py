@@ -39,3 +39,16 @@ for submission_dict in submission_dicts:
     print(f"\nTitle: {submission_dict['title']}")
     print(f"Discussion link: {submission_dict['hn_link']}")
     print(f"Comments: {submission_dict['comments']}")
+
+links = []
+comment_counts = []
+article_titles = []
+
+for submission_dict in submission_dicts:
+    title = submission_dict['title']
+    hn_link = submission_dict['hn_link']
+    article_link = f"<a href = '{hn_link}'>{title}</a>"
+
+    links.append(article_link)
+    comment_counts.append(submission_dict['comments'])
+    article_titles.append(title)
