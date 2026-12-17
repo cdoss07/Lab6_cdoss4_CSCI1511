@@ -7,7 +7,7 @@ Starter code based on hn_submissions.py from Python Crash Course chapter 17
 """
 
 from operator import itemgetter
-
+import plotly.express as px
 import requests
 
 # Make an API call and check the response.
@@ -52,3 +52,13 @@ for submission_dict in submission_dicts:
     links.append(article_link)
     comment_counts.append(submission_dict['comments'])
     article_titles.append(title)
+
+chart_title = "Most Commented Articles on Hacker News"
+labels = {'x': 'Article', 'y': 'Comments'}
+fig = px.bar(
+    x = links
+    y = comment_counts
+    title = chart_title
+    labels = labels
+    hover_name = article_titles
+)
