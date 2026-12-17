@@ -64,8 +64,8 @@ fig = px.bar(
 )
 fig.update_layout(
     title_font_size = 28,
-    x_axis_font_size = 20,
-    y_axis_font_size = 20,
+    xaxis_title_font_size = 20,
+    yaxis_title_font_size = 20,
 )
 fig.update_traces(marker_color = 'Red', marker_opacity = 0.5)
 fig.show()
