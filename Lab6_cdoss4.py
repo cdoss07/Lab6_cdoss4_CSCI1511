@@ -1,7 +1,7 @@
 """
 Hacker News Top Submissions Refactor
 Christian Doss
-Gets top stories from Hacker News API and handles articles missing comment counts
+Gets top stories from Hacker News API and handles articles missing comment counts and plots them on a chart as well
 Starter code based on hn_submissions.py from Python Crash Course chapter 17
 12/18/2026
 """
@@ -56,9 +56,16 @@ for submission_dict in submission_dicts:
 chart_title = "Most Commented Articles on Hacker News"
 labels = {'x': 'Article', 'y': 'Comments'}
 fig = px.bar(
-    x = links
-    y = comment_counts
-    title = chart_title
-    labels = labels
-    hover_name = article_titles
+    x = links,
+    y = comment_counts,
+    title = chart_title,
+    labels = labels,
+    hover_name = article_titles,
 )
+fig.update_layout(
+    title_font_size = 28,
+    x_axis_font_size = 20,
+    y_axis_font_size = 20,
+)
+fig.update_traces(marker_color = 'Red', marker_opacity = 0.5)
+fig.show()
